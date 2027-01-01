@@ -238,7 +238,7 @@ export function MyStory() {
                   {current.period}
                 </span>
                 <span
-                  className="absolute bottom-3 left-3 w-8 h-8 rounded-lg inline-flex items-center justify-center backdrop-blur-sm"
+                  className="absolute top-3 right-3 w-8 h-8 rounded-lg inline-flex items-center justify-center backdrop-blur-sm"
                   style={{
                     backgroundColor: 'rgba(9, 13, 18, 0.72)',
                     border: '1px solid rgba(255, 255, 255, 0.16)',

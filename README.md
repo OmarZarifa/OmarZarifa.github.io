@@ -2,7 +2,7 @@
 
 My personal portfolio website: **[omarzarifa.github.io](https://omarzarifa.github.io/)**
 
-Built with React, Vite, and Tailwind CSS to bring together my software development work (Kotlin, React, Flutter, .NET, Python, Docker, Linux), my *Computers & Security* (2026) publication, and my experience with healthcare IT and alarm systems at Lunds kommun.
+Built with React, Vite, and Tailwind CSS to bring together my software development work (Kotlin, Java, React, Flutter, .NET, Python, Docker, Linux), my *Computers & Security* (2026) publication, and over eight years of experience with healthcare IT and safety alarm systems at Lunds kommun.
 
 ---
 
@@ -10,9 +10,17 @@ Built with React, Vite, and Tailwind CSS to bring together my software developme
 
 ![Hero Dark Mode](docs/screenshots/hero-dark.png)
 
-| Projects | Light Mode |
+| About & Experience | Projects |
 | :---: | :---: |
-| ![Projects Section](docs/screenshots/projects-dark.png) | ![Hero Light Mode](docs/screenshots/light-mode.png) |
+| ![About Section](docs/screenshots/about-dark.png) | ![Projects Section](docs/screenshots/projects-dark.png) |
+
+| My Story (Healthcare Roots) | My Story (Kristianstad University) |
+| :---: | :---: |
+| ![My Story Nurse Assistant](docs/screenshots/story-nurse.png) | ![My Story HKR Graduation](docs/screenshots/story-hkr.png) |
+
+| Contact Form | Light Mode |
+| :---: | :---: |
+| ![Contact Form](docs/screenshots/contact-dark.png) | ![Hero Light Mode](docs/screenshots/light-mode.png) |
 
 <p align="center">
   <img src="docs/screenshots/mobile-view.png" alt="Mobile View" width="280" />
@@ -20,16 +28,16 @@ Built with React, Vite, and Tailwind CSS to bring together my software developme
 
 ---
 
-## Features
+## What is Inside
 
-- Dark theme by default with a light mode toggle saved in `localStorage`.
-- Responsive layout across desktop, tablet, and mobile with a mobile navigation drawer and scroll progress bar.
-- Interactive **My Story** timeline covering my path from nurse assistant and IT representative to Computer Science graduate and software developer.
-- Project showcase with category filtering (`All`, `Full-Stack & IoT`, `Mobile`, `Data & ML`).
-- Experience, education, languages, and peer-reviewed publication with DOI link.
-- Static contact form powered by [Web3Forms](https://web3forms.com/) with no backend or database required and no email address displayed on the page.
-- Lightweight HTML5 Canvas sparkle effect for both mouse and touch screens (disabled when `prefers-reduced-motion` is enabled).
-- All personal content is kept in a single file so updates stay simple.
+- **Hero & Portrait**: Short introduction, quick links to GitHub, LinkedIn, and the contact form, and a personal portrait frame.
+- **About, Experience & Publication**: Background from Komvux Lund, Lunds kommun (IT and alarm representative), Kristianstad University (180 hp, including 52.5 credits in Java), Lotusmodellen, Sigma Technology Embedded Network, and the 2026 *Computers & Security* paper with DOI link.
+- **Skills**: Grouped into languages, frontend and mobile, backend and databases, and systems/DevOps/welfare tech.
+- **Projects**: Filterable showcase (`All`, `Full-Stack & IoT`, `Mobile`, `Data & ML`) featuring **LifeHub** (real app screenshots), **HomeSync**, **TryggaCampus**, **Cloud Latency Prediction**, and **HomeLens**.
+- **My Story**: Interactive five-chapter timeline walking from nurse assistant and alarm coordinator to Computer Science graduate and software developer, with photos, captions, keyboard arrow navigation, and chapter transitions.
+- **Contact Form**: Connected to [Web3Forms](https://web3forms.com/) so messages go directly to my inbox without displaying my email address on the page or running a backend.
+- **Dark & Light Themes**: Saved in `localStorage` with no flash on reload.
+- **Interactive Sparkle Trail**: Lightweight HTML5 Canvas effect that follows both mouse movement and touch gestures on mobile (disabled automatically when `prefers-reduced-motion` is enabled).
 
 ## Tech Stack
 
@@ -37,6 +45,7 @@ Built with React, Vite, and Tailwind CSS to bring together my software developme
 - Vite 6
 - Tailwind CSS v4
 - Lucide React
+- Web3Forms
 - GitHub Actions & GitHub Pages
 
 ## Local Setup
@@ -55,13 +64,13 @@ npm run preview
 
 ## Updating Content
 
-- **`src/data/portfolioData.js`**: intro, experience, education, publication, skills, projects, hobbies, story chapters, and contact form endpoint.
+- **`src/data/portfolioData.js`**: intro, experience, education, publication, skills, projects, hobbies, story chapters, and contact form settings.
 - **`public/omar-portrait.jpg`**: hero portrait photo.
 - **`public/projects/`**: project preview images (`16:9`).
-- **`public/story/`**: images for the My Story chapters (`4:3`).
+- **`public/story/`**: chapter photos for the My Story timeline (`4:3`).
 
 ## Deployment
 
-Pushes to `main` automatically build and deploy to GitHub Pages via `.github/workflows/deploy.yml`, serving the site at `https://omarzarifa.github.io/`.
+Pushes to `main` automatically build and publish to GitHub Pages via `.github/workflows/deploy.yml`, serving the live site at `https://omarzarifa.github.io/`.
 
-If you ever host this under a project repository instead of `USERNAME.github.io`, update `base` in `vite.config.js` to `'/REPO_NAME/'`.
+If you fork or host this under a project repository instead of `USERNAME.github.io`, change `base` in `vite.config.js` to `'/REPO_NAME/'`.
