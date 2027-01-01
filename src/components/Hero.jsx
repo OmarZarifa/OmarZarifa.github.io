@@ -139,235 +139,50 @@ export function Hero() {
           </dl>
         </div>
 
-        {/* Right visual: gently floating architectural system diagram */}
+        {/* Right visual: editorial portrait showcase */}
         <div className="lg:col-span-5 hero-stagger hero-stagger-4">
-          <div
-            className="surface-card hero-float-card rounded-xl p-6 sm:p-7"
-            aria-hidden="true"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <span
-                className="font-mono text-[11px] uppercase tracking-wider"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                System Snapshot
-              </span>
-              <span
-                className="font-mono text-[11px]"
-                style={{ color: 'var(--accent)' }}
-              >
-                lund · se
-              </span>
-            </div>
+          <div className="relative max-w-[360px] sm:max-w-[380px] mx-auto lg:ml-auto group">
+            {/* Subtle architectural offset accent frame */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 -right-3 inset-0 rounded-2xl pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:translate-y-1"
+              style={{
+                border: '1px solid var(--border-strong)',
+                background: 'linear-gradient(145deg, var(--accent-soft), var(--sky-soft))',
+              }}
+            />
 
-            <svg
-              viewBox="0 0 360 250"
-              className="w-full h-auto"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+            <div
+              className="relative surface-card aspect-[4/5] rounded-2xl overflow-hidden"
+              style={{ boxShadow: 'var(--shadow-card)' }}
             >
-              {/* Connecting paths */}
-              <path
-                d="M78 62 L180 125 L282 62"
-                stroke="var(--border-strong)"
-                strokeWidth="1.25"
-              />
-              <path
-                d="M78 188 L180 125 L282 188"
-                stroke="var(--border-strong)"
-                strokeWidth="1.25"
-              />
-              <path
-                d="M78 62 L180 125 L282 188"
-                stroke="var(--accent)"
-                strokeWidth="1.6"
-                strokeOpacity="0.75"
-                className="hero-flow"
-              />
-              <path
-                d="M282 62 L180 125 L78 188"
-                stroke="var(--accent-secondary)"
-                strokeWidth="1.6"
-                strokeOpacity="0.7"
-                className="hero-flow"
+              <img
+                src={heroData.portrait}
+                alt={heroData.portraitAlt}
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
 
-              {/* Subtle pulsing hub ring */}
-              <rect
-                x="124"
-                y="96"
-                width="112"
-                height="58"
-                rx="12"
-                stroke="var(--accent)"
-                strokeWidth="1"
-                className="pulse-dot"
+              {/* Subtle bottom scrim for crisp caption legibility */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
+                style={{
+                  background:
+                    'linear-gradient(to top, rgba(9, 13, 18, 0.82) 0%, rgba(9, 13, 18, 0.25) 55%, transparent 100%)',
+                }}
               />
 
-              {/* Outer nodes */}
-              <g>
-                <rect
-                  x="16"
-                  y="38"
-                  width="124"
-                  height="46"
-                  rx="8"
-                  fill="var(--bg-elevated)"
-                  stroke="var(--border-strong)"
-                />
-                <text
-                  x="78"
-                  y="58"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Kotlin / Flutter
-                </text>
-                <text
-                  x="78"
-                  y="73"
-                  textAnchor="middle"
-                  fill="var(--text-muted)"
-                  fontSize="9"
-                  fontFamily="Inter, sans-serif"
-                >
-                  Android · SQLite
-                </text>
-              </g>
-
-              <g>
-                <rect
-                  x="220"
-                  y="38"
-                  width="124"
-                  height="46"
-                  rx="8"
-                  fill="var(--bg-elevated)"
-                  stroke="var(--border-strong)"
-                />
-                <text
-                  x="282"
-                  y="58"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  React / Web
-                </text>
-                <text
-                  x="282"
-                  y="73"
-                  textAnchor="middle"
-                  fill="var(--text-muted)"
-                  fontSize="9"
-                  fontFamily="Inter, sans-serif"
-                >
-                  TypeScript · UI
-                </text>
-              </g>
-
-              <g>
-                <rect
-                  x="16"
-                  y="166"
-                  width="124"
-                  height="46"
-                  rx="8"
-                  fill="var(--bg-elevated)"
-                  stroke="var(--border-strong)"
-                />
-                <text
-                  x="78"
-                  y="186"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Linux / Docker
-                </text>
-                <text
-                  x="78"
-                  y="201"
-                  textAnchor="middle"
-                  fill="var(--text-muted)"
-                  fontSize="9"
-                  fontFamily="Inter, sans-serif"
-                >
-                  APIs · Security
-                </text>
-              </g>
-
-              <g>
-                <rect
-                  x="220"
-                  y="166"
-                  width="124"
-                  height="46"
-                  rx="8"
-                  fill="var(--bg-elevated)"
-                  stroke="var(--border-strong)"
-                />
-                <text
-                  x="282"
-                  y="186"
-                  textAnchor="middle"
-                  fill="var(--text-primary)"
-                  fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Welfare Tech
-                </text>
-                <text
-                  x="282"
-                  y="201"
-                  textAnchor="middle"
-                  fill="var(--text-muted)"
-                  fontSize="9"
-                  fontFamily="Inter, sans-serif"
-                >
-                  Alarms · Care IT
-                </text>
-              </g>
-
-              {/* Center hub */}
-              <g>
-                <rect
-                  x="128"
-                  y="100"
-                  width="104"
-                  height="50"
-                  rx="10"
-                  fill="var(--surface)"
-                  stroke="var(--accent)"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="180"
-                  y="122"
-                  textAnchor="middle"
-                  fill="var(--accent)"
-                  fontSize="11"
-                  fontWeight="500"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  Omar Zarifa
-                </text>
-                <text
-                  x="180"
-                  y="138"
-                  textAnchor="middle"
-                  fill="var(--text-secondary)"
-                  fontSize="9"
-                  fontFamily="Inter, sans-serif"
-                >
-                  Reliable Systems
-                </text>
-              </g>
-            </svg>
+              <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-[#f1f5f9] leading-tight">
+                    {siteConfig.name}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#cbd5e1] mt-0.5">
+                    {siteConfig.location}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

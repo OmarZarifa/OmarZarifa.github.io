@@ -31,6 +31,8 @@ export const heroData = {
     'I build reliable web, mobile, and IoT software with Kotlin, React, .NET, and Python — backed by eight years of hands-on experience supporting digital care tools and safety alarm systems in Swedish municipal healthcare.',
   primaryCta: { label: 'View Projects', href: '#projects' },
   secondaryCta: { label: 'Get in Touch', href: '#contact' },
+  portrait: '/omar-portrait.jpg',
+  portraitAlt: 'Omar Zarifa',
   highlights: [
     { label: 'Focus', value: 'Full-Stack, Mobile & IoT' },
     { label: 'Domain', value: 'Healthcare & Public Systems' },
@@ -288,7 +290,7 @@ export const contactData = {
    * FormSubmit will also send you a random token string — you can replace your email in
    * this URL with that token later so the email is not even in the source code.
    */
-  formEndpoint: 'https://formsubmit.co/ajax/omarzarifa@gmail.com',
+  formEndpoint: 'https://formsubmit.co/ajax/omarzarifa1@gmail.com',
   links: [
     {
       label: 'GitHub',
