@@ -378,11 +378,11 @@ export const contactData = {
   description:
     'Whether it is about a software development role, a mobile or web project, or welfare technology, leave a message below and it will be sent straight to my inbox.',
   /**
-   * Free static form endpoint via FormSubmit (standard HTML POST).
-   * After submitting the first test message, check omarzarifa1@gmail.com and click "Activate Form".
+   * Free static form endpoint via Web3Forms (no backend needed).
+   * The access key is safe to use in client-side code and keeps your email private.
    */
-  formAction: 'https://formsubmit.co/omarzarifa1@gmail.com',
-  redirectUrl: 'https://omarzarifa.github.io/?sent=1#contact',
+  formEndpoint: 'https://api.web3forms.com/submit',
+  web3formsKey: 'e2d47766-63c1-4d7a-8d53-5af46be2f74b',
   links: [
     {
       label: 'GitHub',

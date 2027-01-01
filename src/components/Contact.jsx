@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
+  AlertCircle,
   ArrowUpRight,
   CheckCircle2,
   Github,
@@ -17,20 +18,56 @@ const SOCIAL_ICONS = {
 };
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '', botcheck: false });
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [errorMessage, setErrorMessage] = useState('');
   const { ref, isVisible } = useReveal();
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('sent') === '1') {
-      setSent(true);
-      // Clean ?sent=1 from the URL without reloading
-      const cleanUrl = `${window.location.pathname}${window.location.hash || '#contact'}`;
-      window.history.replaceState({}, '', cleanUrl);
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (form.botcheck) return;
+
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch(contactData.formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: contactData.web3formsKey,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+          subject: `Portfolio message from ${form.name.trim()}`,
+          from_name: 'omarzarifa.github.io',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Could not send message. Please try again.');
+      }
+
+      setStatus('success');
+      setForm({ name: '', email: '', message: '', botcheck: false });
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong while sending your message. Please try again.'
+      );
     }
-  }, []);
+  };
 
   return (
     <section
@@ -64,7 +101,7 @@ export function Contact() {
               {contactData.description}
             </p>
 
-            {sent ? (
+            {status === 'success' ? (
               <div
                 className="rounded-lg p-6 text-center"
                 style={{
@@ -91,7 +128,7 @@ export function Contact() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSent(false)}
+                  onClick={() => setStatus('idle')}
                   className="mt-5 px-4 py-2 rounded-md text-xs font-medium cursor-pointer transition-opacity hover:opacity-85"
                   style={{
                     backgroundColor: 'var(--surface)',
@@ -103,20 +140,13 @@ export function Contact() {
                 </button>
               </div>
             ) : (
-              <form
-                action={contactData.formAction}
-                method="POST"
-                onSubmit={() => setSubmitting(true)}
-                className="space-y-4"
-              >
-                {/* FormSubmit options */}
-                <input type="hidden" name="_subject" value="New message from omarzarifa.github.io" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_next" value={contactData.redirectUrl} />
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Honeypot spam protection */}
                 <input
-                  type="text"
-                  name="_honey"
+                  type="checkbox"
+                  name="botcheck"
+                  checked={form.botcheck}
+                  onChange={handleChange}
                   tabIndex={-1}
                   autoComplete="off"
                   className="hidden"
@@ -137,6 +167,8 @@ export function Contact() {
                       name="name"
                       type="text"
                       required
+                      value={form.name}
+                      onChange={handleChange}
                       placeholder="Your name"
                       className="form-input w-full rounded-md px-3.5 py-2.5 text-sm"
                     />
@@ -155,6 +187,8 @@ export function Contact() {
                       name="email"
                       type="email"
                       required
+                      value={form.email}
+                      onChange={handleChange}
                       placeholder="you@example.com"
                       className="form-input w-full rounded-md px-3.5 py-2.5 text-sm"
                     />
@@ -174,19 +208,36 @@ export function Contact() {
                     name="message"
                     rows={5}
                     required
+                    value={form.message}
+                    onChange={handleChange}
                     placeholder="Write your message here..."
                     className="form-input w-full rounded-md px-3.5 py-2.5 text-sm resize-y min-h-[120px]"
                   />
                 </div>
 
-                <div className="pt-1 flex flex-wrap items-center gap-3">
+                {status === 'error' && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-md px-3.5 py-2.5 text-xs"
+                    style={{
+                      backgroundColor: 'var(--amber-soft)',
+                      border: '1px solid var(--amber)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <AlertCircle size={15} className="shrink-0 mt-0.5" style={{ color: 'var(--amber)' }} />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
+                <div className="pt-1">
                   <button
                     id="contact-submit-btn"
                     type="submit"
-                    disabled={submitting}
+                    disabled={status === 'submitting'}
                     className="cta-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
                   >
-                    {submitting ? (
+                    {status === 'submitting' ? (
                       <>
                         <Loader2 size={16} className="animate-spin" />
                         Sending...

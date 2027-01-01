@@ -27,7 +27,7 @@ Built with React, Vite, and Tailwind CSS to bring together my software developme
 - Interactive **My Story** timeline covering my path from nurse assistant and IT representative to Computer Science graduate and software developer.
 - Project showcase with category filtering (`All`, `Full-Stack & IoT`, `Mobile`, `Data & ML`).
 - Experience, education, languages, and peer-reviewed publication with DOI link.
-- Static contact form powered by [FormSubmit](https://formsubmit.co/) with no backend or database required and no email address displayed on the page.
+- Static contact form powered by [Web3Forms](https://web3forms.com/) with no backend or database required and no email address displayed on the page.
 - Lightweight HTML5 Canvas sparkle effect for both mouse and touch screens (disabled when `prefers-reduced-motion` is enabled).
 - All personal content is kept in a single file so updates stay simple.
 
