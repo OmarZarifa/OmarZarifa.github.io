@@ -20,6 +20,7 @@ export const navLinks = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'hobbies', label: 'Hobbies' },
+  { id: 'story', label: 'Story' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -278,8 +279,86 @@ export const hobbiesData = [
   },
 ];
 
-export const contactData = {
+export const storyData = {
   index: '05',
+  title: 'My Story',
+  subtitle: 'How healthcare, curiosity, and three years of computer science came together.',
+  chapters: [
+    {
+      id: 'healthcare',
+      step: '01',
+      period: '2017 – 2018',
+      label: 'Healthcare Roots',
+      title: 'Starting as a Nurse Assistant',
+      location: 'Komvux Lund · Lunds kommun',
+      icon: 'HeartHandshake',
+      accent: 'emerald',
+      summary:
+        'My career began in healthcare as a licensed nurse assistant (undersköterska). Working closely with residents and colleagues taught me what real-world reliability looks like — staying calm under pressure, listening carefully, and caring about the people behind every task.',
+      takeaways: ['Patient Care', 'Team Coordination', 'Reliability'],
+      highlight: 'Protected title: Undersköterska',
+    },
+    {
+      id: 'it-spark',
+      step: '02',
+      period: '2018 – Present',
+      label: 'The Digital Spark',
+      title: 'Discovering IT, Digital Tools & Safety Alarms',
+      location: 'IT-ombud & Larmombud · Lunds kommun',
+      icon: 'Cpu',
+      accent: 'sky',
+      summary:
+        'Over time, I became the person colleagues turned to when digital systems or safety alarms had issues. Stepping into the IT representative and alarm coordinator role — working with Epsilon, Appva, LiveCare, Alfa Care, and external vendors — sparked my passion for building better technology.',
+      takeaways: ['Epsilon & Appva', 'LiveCare & Alfa Care', 'Alarm Systems'],
+      highlight: '8+ years bridging staff & technology',
+    },
+    {
+      id: 'university',
+      step: '03',
+      period: '2022 – 2025',
+      label: 'University',
+      title: 'Three Years of Computer Science',
+      location: 'Kristianstad University · 180 hp',
+      icon: 'GraduationCap',
+      accent: 'amber',
+      summary:
+        'I turned that curiosity into formal engineering training with a three-year Bachelor of Science in Computer Science. From Java and data structures to React, Kotlin, databases, computer security, and machine learning, every course brought the systems I wanted to build into focus.',
+      takeaways: ['Java & Kotlin', 'React & TypeScript', 'Security & ML'],
+      highlight: 'B.Sc. Computer Science (180 credits)',
+    },
+    {
+      id: 'developer',
+      step: '04',
+      period: '2024 – 2026',
+      label: 'Software Dev',
+      title: 'Shipping Real Software & Research',
+      location: 'Lotusmodellen · Sigma Technology',
+      icon: 'Code2',
+      accent: 'sky',
+      summary:
+        'I built TryggaCampus in Kotlin and Jetpack Compose for student health, integrated Freja OrgID e-service authentication with Kotlin and React at Sigma Technology, and co-authored a peer-reviewed paper in Computers & Security (2026).',
+      takeaways: ['Freja OrgID', 'TryggaCampus', 'Computers & Security'],
+      highlight: 'Published research · 2026',
+    },
+    {
+      id: 'combination',
+      step: '05',
+      period: 'Today',
+      label: 'Both Worlds',
+      title: 'Healthcare Insight Meets Modern Software',
+      location: 'Software Developer · Welfare Tech',
+      icon: 'Layers',
+      accent: 'dual',
+      summary:
+        'Today I bring both worlds together — understanding how people actually use systems on busy shifts, while engineering clean, secure web, mobile, and IoT software like LifeHub, HomeSync, and HomeLens.',
+      takeaways: ['Full-Stack & Mobile', 'Welfare Tech', 'Human-Centered Design'],
+      highlight: 'Ready for the next chapter',
+    },
+  ],
+};
+
+export const contactData = {
+  index: '06',
   title: 'Contact',
   subtitle: 'Send me a message directly — no need to copy an email address.',
   description:

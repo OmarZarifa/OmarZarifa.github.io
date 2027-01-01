@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Hobbies } from './components/Hobbies';
 import { MagicCursor } from './components/MagicCursor';
+import { MyStory } from './components/MyStory';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
@@ -31,6 +32,7 @@ export default function App() {
           <Skills />
           <Projects />
           <Hobbies />
+          <MyStory />
           <Contact />
         </main>
 
