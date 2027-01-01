@@ -200,53 +200,78 @@ export function MyStory() {
             id={`story-panel-${current.id}`}
             role="tabpanel"
             aria-labelledby={`story-tab-${current.id}`}
-            className={`relative p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center ${
+            className={`relative p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center ${
               direction === 'next' ? 'story-enter-next' : 'story-enter-prev'
             }`}
           >
-            {/* Left animated emblem */}
-            <div className="md:col-span-4 flex flex-col items-center justify-center text-center">
-              <div className="relative mb-5">
+            {/* Left chapter photo & caption */}
+            <figure className="lg:col-span-5 group">
+              <div
+                className="relative aspect-[4/3] rounded-xl overflow-hidden"
+                style={{
+                  backgroundColor: 'var(--bg-elevated)',
+                  border: '1px solid var(--border-strong)',
+                  boxShadow: 'var(--shadow-card)',
+                }}
+              >
+                <img
+                  src={current.image}
+                  alt={current.imageAlt}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
                 <div
                   aria-hidden="true"
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center story-icon-float"
+                  className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
                   style={{
-                    background: accent.soft,
-                    border: '1px solid var(--border-strong)',
+                    background:
+                      'linear-gradient(to top, rgba(9, 13, 18, 0.72) 0%, transparent 100%)',
+                  }}
+                />
+                <span
+                  className="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm"
+                  style={{
+                    backgroundColor: 'rgba(9, 13, 18, 0.72)',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
+                    color: '#f1f5f9',
+                  }}
+                >
+                  {current.period}
+                </span>
+                <span
+                  className="absolute bottom-3 left-3 w-8 h-8 rounded-lg inline-flex items-center justify-center backdrop-blur-sm"
+                  style={{
+                    backgroundColor: 'rgba(9, 13, 18, 0.72)',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
                     color: accent.color,
                   }}
                 >
-                  <Icon size={42} strokeWidth={1.6} />
-                </div>
+                  <Icon size={16} />
+                </span>
               </div>
-
-              <span
-                className="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full"
-                style={{
-                  backgroundColor: 'var(--bg-elevated)',
-                  border: '1px solid var(--border)',
-                  color: accent.color,
-                }}
+              <figcaption
+                className="mt-2.5 text-xs font-medium text-center"
+                style={{ color: 'var(--text-secondary)' }}
               >
-                {current.period}
-              </span>
-
-              <p
-                className="font-mono text-[11px] mt-2.5"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                Chapter {current.step} of 0{total}
-              </p>
-            </div>
+                {current.imageCaption}
+              </figcaption>
+            </figure>
 
             {/* Right chapter narrative */}
-            <div className="md:col-span-8">
-              <p
-                className="font-mono text-xs uppercase tracking-wider mb-2"
-                style={{ color: accent.color }}
-              >
-                {current.location}
-              </p>
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+                <p
+                  className="font-mono text-xs uppercase tracking-wider"
+                  style={{ color: accent.color }}
+                >
+                  {current.location}
+                </p>
+                <span
+                  className="font-mono text-[11px]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Chapter {current.step} of 0{total}
+                </span>
+              </div>
 
               <h3
                 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug"
@@ -289,7 +314,7 @@ export function MyStory() {
 
           {/* Controls footer */}
           <div
-            className="relative px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-3"
+            className="relative px-6 sm:px-9 py-4 flex flex-wrap items-center justify-between gap-3"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               borderTop: '1px solid var(--border)',
