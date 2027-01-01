@@ -4,6 +4,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Hobbies } from './components/Hobbies';
+import { MagicCursor } from './components/MagicCursor';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <div className="bg-grain" aria-hidden="true" />
+      <MagicCursor />
 
       <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar activeId={activeId} theme={theme} onToggleTheme={toggleTheme} />
