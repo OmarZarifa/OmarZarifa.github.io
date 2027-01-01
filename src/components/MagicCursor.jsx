@@ -51,8 +51,7 @@ export function MagicCursor() {
     if (typeof window === 'undefined') return undefined;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-    if (prefersReducedMotion || !hasFinePointer) return undefined;
+    if (prefersReducedMotion) return undefined;
 
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
@@ -119,7 +118,7 @@ export function MagicCursor() {
 
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.vy += 42 * dt; // subtle gravity
+        p.vy += 42 * dt;
         p.vx *= 0.985;
         p.rotation += p.rotationSpeed * dt;
 
@@ -159,40 +158,72 @@ export function MagicCursor() {
       }
     };
 
-    const handleMouseMove = (e) => {
+    const emitTrail = (x, y, minDist = 5) => {
       if (lastX !== null && lastY !== null) {
-        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-        if (dist < 5) return;
+        const dist = Math.hypot(x - lastX, y - lastY);
+        if (dist < minDist) return;
       }
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lastX = x;
+      lastY = y;
 
       const count = Math.random() < 0.45 ? 2 : 1;
       for (let i = 0; i < count; i++) {
-        spawnParticle(
-          e.clientX + (Math.random() - 0.5) * 6,
-          e.clientY + (Math.random() - 0.5) * 6
-        );
+        spawnParticle(x + (Math.random() - 0.5) * 6, y + (Math.random() - 0.5) * 6);
       }
       startLoop();
     };
 
-    const handleMouseDown = (e) => {
-      for (let i = 0; i < 9; i++) {
-        spawnParticle(e.clientX, e.clientY, true);
+    const emitBurst = (x, y, count) => {
+      for (let i = 0; i < count; i++) {
+        spawnParticle(x, y, true);
       }
       startLoop();
+    };
+
+    const handleMouseMove = (e) => {
+      emitTrail(e.clientX, e.clientY, 5);
+    };
+
+    const handleMouseDown = (e) => {
+      emitBurst(e.clientX, e.clientY, 9);
+    };
+
+    const handleTouchStart = (e) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      lastX = touch.clientX;
+      lastY = touch.clientY;
+      emitBurst(touch.clientX, touch.clientY, 6);
+    };
+
+    const handleTouchMove = (e) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      emitTrail(touch.clientX, touch.clientY, 6);
+    };
+
+    const handleTouchEnd = () => {
+      lastX = null;
+      lastY = null;
     };
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
 
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleTouchEnd);
+      window.removeEventListener('touchcancel', handleTouchEnd);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
