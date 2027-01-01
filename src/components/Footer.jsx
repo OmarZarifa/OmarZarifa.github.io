@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, MessageSquare } from 'lucide-react';
 import { siteConfig } from '../data/portfolioData';
 
 export function Footer() {
@@ -26,7 +26,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2 rounded-md transition-colors"
+            className="p-2 rounded-md transition-colors hover:opacity-80"
             style={{ color: 'var(--text-secondary)' }}
           >
             <Github size={16} />
@@ -36,18 +36,18 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2 rounded-md transition-colors"
+            className="p-2 rounded-md transition-colors hover:opacity-80"
             style={{ color: 'var(--text-secondary)' }}
           >
             <Linkedin size={16} />
           </a>
           <a
-            href={`mailto:${siteConfig.email}`}
-            aria-label="Email"
-            className="p-2 rounded-md transition-colors"
+            href="#contact"
+            aria-label="Contact form"
+            className="p-2 rounded-md transition-colors hover:opacity-80"
             style={{ color: 'var(--text-secondary)' }}
           >
-            <Mail size={16} />
+            <MessageSquare size={16} />
           </a>
           <a
             href="#home"

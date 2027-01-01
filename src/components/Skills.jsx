@@ -21,8 +21,14 @@ export function Skills() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {skillCategories.map((category) => (
-            <SkillCard key={category.id} category={category} />
+          {skillCategories.map((category, idx) => (
+            <div
+              key={category.id}
+              className="stagger-item h-full"
+              style={{ '--stagger-index': idx }}
+            >
+              <SkillCard category={category} />
+            </div>
           ))}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { ArrowDownRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDownRight, Github, Linkedin, MessageSquare } from 'lucide-react';
 import { heroData, siteConfig } from '../data/portfolioData';
 
 export function Hero() {
@@ -6,47 +6,55 @@ export function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative pt-28 pb-20 sm:pt-36 sm:pb-28"
+      className="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      {/* Ambient teal & sky washes */}
+      <div
+        className="ambient-orb ambient-orb-teal"
+        style={{ top: '-120px', left: '-120px' }}
+        aria-hidden="true"
+      />
+      <div
+        className="ambient-orb ambient-orb-sky"
+        style={{ top: '40px', right: '-140px' }}
+        aria-hidden="true"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left copy */}
         <div className="lg:col-span-7">
           <p
-            className="font-mono text-xs tracking-wider uppercase mb-5"
+            className="hero-stagger hero-stagger-1 font-mono text-xs tracking-wider uppercase mb-5"
             style={{ color: 'var(--accent)' }}
           >
             {heroData.eyebrow}
           </p>
 
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]"
+            className="hero-stagger hero-stagger-2 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]"
             style={{ color: 'var(--text-primary)' }}
           >
             {heroData.name}
           </h1>
 
           <p
-            className="mt-3 text-xl sm:text-2xl font-medium tracking-tight"
-            style={{ color: 'var(--text-secondary)' }}
+            className="hero-stagger hero-stagger-3 mt-3 text-xl sm:text-2xl font-medium tracking-tight"
+            style={{ color: 'var(--accent-secondary)' }}
           >
             {heroData.title}
           </p>
 
           <p
-            className="mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
+            className="hero-stagger hero-stagger-4 mt-6 text-base sm:text-lg leading-relaxed max-w-2xl"
             style={{ color: 'var(--text-secondary)' }}
           >
             {heroData.intro}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="hero-stagger hero-stagger-5 mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href={heroData.primaryCta.href}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-opacity hover:opacity-90"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-text)',
-              }}
+              className="cta-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium"
             >
               {heroData.primaryCta.label}
               <ArrowDownRight size={16} />
@@ -54,7 +62,7 @@ export function Hero() {
 
             <a
               href={heroData.secondaryCta.href}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
               style={{
                 backgroundColor: 'var(--surface)',
                 border: '1px solid var(--border-strong)',
@@ -70,7 +78,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-md transition-colors"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-md transition-all duration-200 hover:-translate-y-0.5"
                 style={{
                   border: '1px solid var(--border)',
                   color: 'var(--text-secondary)',
@@ -84,7 +92,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-md transition-colors"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-md transition-all duration-200 hover:-translate-y-0.5"
                 style={{
                   border: '1px solid var(--border)',
                   color: 'var(--text-secondary)',
@@ -94,22 +102,22 @@ export function Hero() {
                 <Linkedin size={17} />
               </a>
               <a
-                href={`mailto:${siteConfig.email}`}
-                aria-label="Send email"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-md transition-colors"
+                href="#contact"
+                aria-label="Jump to contact form"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-md transition-all duration-200 hover:-translate-y-0.5"
                 style={{
                   border: '1px solid var(--border)',
                   color: 'var(--text-secondary)',
                   backgroundColor: 'var(--surface)',
                 }}
               >
-                <Mail size={17} />
+                <MessageSquare size={17} />
               </a>
             </div>
           </div>
 
           <dl
-            className="mt-12 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-5"
+            className="hero-stagger hero-stagger-5 mt-12 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-5"
             style={{ borderTop: '1px solid var(--border)' }}
           >
             {heroData.highlights.map((item) => (
@@ -131,10 +139,10 @@ export function Hero() {
           </dl>
         </div>
 
-        {/* Right visual: subtle architectural system diagram */}
-        <div className="lg:col-span-5">
+        {/* Right visual: gently floating architectural system diagram */}
+        <div className="lg:col-span-5 hero-stagger hero-stagger-4">
           <div
-            className="surface-card rounded-xl p-6 sm:p-7"
+            className="surface-card hero-float-card rounded-xl p-6 sm:p-7"
             aria-hidden="true"
           >
             <div className="flex items-center justify-between mb-4">
@@ -172,16 +180,28 @@ export function Hero() {
               <path
                 d="M78 62 L180 125 L282 188"
                 stroke="var(--accent)"
-                strokeWidth="1.25"
-                strokeOpacity="0.65"
+                strokeWidth="1.6"
+                strokeOpacity="0.75"
                 className="hero-flow"
               />
               <path
                 d="M282 62 L180 125 L78 188"
-                stroke="var(--amber)"
-                strokeWidth="1.25"
-                strokeOpacity="0.55"
+                stroke="var(--accent-secondary)"
+                strokeWidth="1.6"
+                strokeOpacity="0.7"
                 className="hero-flow"
+              />
+
+              {/* Subtle pulsing hub ring */}
+              <rect
+                x="124"
+                y="96"
+                width="112"
+                height="58"
+                rx="12"
+                stroke="var(--accent)"
+                strokeWidth="1"
+                className="pulse-dot"
               />
 
               {/* Outer nodes */}
@@ -203,7 +223,7 @@ export function Hero() {
                   fontSize="11"
                   fontFamily="JetBrains Mono, monospace"
                 >
-                  Kotlin / Android
+                  Kotlin / Flutter
                 </text>
                 <text
                   x="78"
@@ -213,7 +233,7 @@ export function Hero() {
                   fontSize="9"
                   fontFamily="Inter, sans-serif"
                 >
-                  Compose · Firebase
+                  Android · SQLite
                 </text>
               </g>
 
@@ -277,7 +297,7 @@ export function Hero() {
                   fontSize="9"
                   fontFamily="Inter, sans-serif"
                 >
-                  APIs · Self-Hosting
+                  APIs · Security
                 </text>
               </g>
 

@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Github,
+  Linkedin,
+  Loader2,
+  Send,
+} from 'lucide-react';
 import { contactData } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
 import { SectionHeading } from './SectionHeading';
@@ -10,16 +18,53 @@ const SOCIAL_ICONS = {
 };
 
 export function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '', _gotcha: '' });
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [errorMessage, setErrorMessage] = useState('');
   const { ref, isVisible } = useReveal();
 
-  const handleCopyEmail = async () => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (form._gotcha) return; // Honeypot spam trap
+
+    setStatus('submitting');
+    setErrorMessage('');
+
     try {
-      await navigator.clipboard.writeText(contactData.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
+      const response = await fetch(contactData.formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+          _subject: `Portfolio message from ${form.name.trim()}`,
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false') {
+        throw new Error(data.message || 'Could not send message. Please try again.');
+      }
+
+      setStatus('success');
+      setForm({ name: '', email: '', message: '', _gotcha: '' });
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong while sending your message. Please try again.'
+      );
     }
   };
 
@@ -27,10 +72,19 @@ export function Contact() {
     <section
       id="contact"
       ref={ref}
-      className={`py-20 sm:py-24 reveal ${isVisible ? 'is-visible' : ''}`}
+      className={`relative py-20 sm:py-24 overflow-hidden reveal ${
+        isVisible ? 'is-visible' : ''
+      }`}
       style={{ borderTop: '1px solid var(--border)' }}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      {/* Subtle ambient background wash */}
+      <div
+        className="ambient-orb ambient-orb-teal"
+        style={{ bottom: '-140px', right: '-80px' }}
+        aria-hidden="true"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeading
           index={contactData.index}
           title={contactData.title}
@@ -40,40 +94,163 @@ export function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 surface-card rounded-xl p-6 sm:p-8">
             <p
-              className="text-sm sm:text-base leading-relaxed max-w-xl"
+              className="text-sm sm:text-base leading-relaxed mb-6"
               style={{ color: 'var(--text-secondary)' }}
             >
               {contactData.description}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${contactData.email}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-opacity hover:opacity-90"
+            {status === 'success' ? (
+              <div
+                className="rounded-lg p-6 text-center"
                 style={{
-                  backgroundColor: 'var(--accent)',
-                  color: 'var(--accent-text)',
+                  backgroundColor: 'var(--accent-soft)',
+                  border: '1px solid var(--accent)',
                 }}
               >
-                <Mail size={16} />
-                {contactData.email}
-              </a>
+                <CheckCircle2
+                  size={28}
+                  className="mx-auto mb-3"
+                  style={{ color: 'var(--accent)' }}
+                />
+                <h3
+                  className="text-base font-semibold"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  Message sent
+                </h3>
+                <p
+                  className="text-sm mt-1.5"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  Thanks for reaching out — I&apos;ll get back to you soon.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus('idle')}
+                  className="mt-5 px-4 py-2 rounded-md text-xs font-medium cursor-pointer transition-opacity hover:opacity-85"
+                  style={{
+                    backgroundColor: 'var(--surface)',
+                    border: '1px solid var(--border-strong)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Honeypot field hidden from real users */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  value={form._gotcha}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
 
-              <button
-                id="copy-email-btn"
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--bg-elevated)',
-                  border: '1px solid var(--border-strong)',
-                  color: 'var(--text-primary)',
-                }}
-              >
-                {copied ? <Check size={15} style={{ color: 'var(--accent)' }} /> : <Copy size={15} />}
-                <span>{copied ? 'Copied' : 'Copy email'}</span>
-              </button>
-            </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono text-xs uppercase tracking-wider mb-1.5"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      className="form-input w-full rounded-md px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono text-xs uppercase tracking-wider mb-1.5"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Your Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className="form-input w-full rounded-md px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono text-xs uppercase tracking-wider mb-1.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    required
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Write your message here..."
+                    className="form-input w-full rounded-md px-3.5 py-2.5 text-sm resize-y min-h-[120px]"
+                  />
+                </div>
+
+                {status === 'error' && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-md px-3.5 py-2.5 text-xs"
+                    style={{
+                      backgroundColor: 'var(--amber-soft)',
+                      border: '1px solid var(--amber)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <AlertCircle size={15} className="shrink-0 mt-0.5" style={{ color: 'var(--amber)' }} />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
+                <div className="pt-1">
+                  <button
+                    id="contact-submit-btn"
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    className="cta-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
+                  >
+                    {status === 'submitting' ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send size={15} />
+                        Send Message
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
 
           <div className="lg:col-span-5 flex flex-col gap-3">
@@ -89,7 +266,7 @@ export function Contact() {
                 >
                   <div className="flex items-center gap-3.5">
                     <span
-                      className="w-10 h-10 rounded-md inline-flex items-center justify-center shrink-0"
+                      className="w-10 h-10 rounded-md inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
                       style={{
                         backgroundColor: 'var(--bg-elevated)',
                         border: '1px solid var(--border)',
@@ -115,7 +292,7 @@ export function Contact() {
                   </div>
                   <ArrowUpRight
                     size={16}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     style={{ color: 'var(--text-muted)' }}
                   />
                 </a>

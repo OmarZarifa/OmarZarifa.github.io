@@ -5,12 +5,22 @@ import { navLinks, siteConfig } from '../data/portfolioData';
 export function Navbar({ activeId, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 12);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (scrollY / maxScroll) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -32,6 +42,16 @@ export function Navbar({ activeId, theme, onToggleTheme }) {
         WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
       }}
     >
+      {/* Top scroll progress bar */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 h-[2px] transition-[width] duration-100 ease-out"
+        style={{
+          width: `${progress}%`,
+          background: 'linear-gradient(90deg, var(--accent) 0%, var(--accent-secondary) 100%)',
+        }}
+      />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:px-3 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium"
@@ -46,11 +66,11 @@ export function Navbar({ activeId, theme, onToggleTheme }) {
       >
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight"
+          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight group"
           style={{ color: 'var(--text-primary)' }}
         >
           <span
-            className="inline-flex items-center justify-center w-8 h-8 rounded-md font-mono text-xs font-medium"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-md font-mono text-xs font-medium transition-transform duration-200 group-hover:scale-105"
             style={{
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border-strong)',
@@ -91,7 +111,7 @@ export function Navbar({ activeId, theme, onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="w-9 h-9 inline-flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer"
+            className="w-9 h-9 inline-flex items-center justify-center rounded-md transition-all duration-150 hover:scale-105 cursor-pointer"
             style={{
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',

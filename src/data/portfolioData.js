@@ -1,6 +1,6 @@
 /**
  * Central portfolio content and configuration.
- * Update personal details, projects, skills, hobbies, or links here —
+ * Update personal details, projects, publications, skills, hobbies, or links here —
  * components read directly from this file so you rarely need to touch JSX.
  */
 
@@ -9,7 +9,6 @@ export const siteConfig = {
   shortMark: 'OZ',
   role: 'Software Developer & Welfare Tech Specialist',
   location: 'Lund, Sweden',
-  email: 'omarzarifa@gmail.com',
   githubUrl: 'https://github.com/OmarZarifa',
   linkedinUrl: 'https://www.linkedin.com/in/omar-zarifa-36b061ab',
   copyrightYear: 2027,
@@ -31,11 +30,11 @@ export const heroData = {
   intro:
     'I build reliable web, mobile, and IoT software with Kotlin, React, .NET, and Python — backed by eight years of hands-on experience supporting digital care tools and safety alarm systems in Swedish municipal healthcare.',
   primaryCta: { label: 'View Projects', href: '#projects' },
-  secondaryCta: { label: 'Contact Me', href: '#contact' },
+  secondaryCta: { label: 'Get in Touch', href: '#contact' },
   highlights: [
     { label: 'Focus', value: 'Full-Stack, Mobile & IoT' },
     { label: 'Domain', value: 'Healthcare & Public Systems' },
-    { label: 'Education', value: 'B.Sc. Computer Science' },
+    { label: 'Research', value: 'Published in Computers & Security' },
   ],
 };
 
@@ -46,7 +45,7 @@ export const aboutData = {
   paragraphs: [
     "I'm a software developer based in Lund with a Bachelor of Science in Computer Science from Kristianstad University (2025) and more than eight years of frontline experience as a licensed nurse assistant (undersköterska), IT representative, and alarm systems coordinator at Lunds kommun.",
     'Working directly with staff and residents taught me how technology behaves outside a slide deck: systems need to be clear, dependable, secure, and easy for tired hands to trust. That perspective shapes how I approach backend APIs, Android apps, and web interfaces.',
-    'Most recently, I built a Freja OrgID authentication integration in Kotlin and React at Sigma Technology Embedded Network, and developed TryggaCampus with Lotusmodellen — a mobile app focused on student health and addiction support.',
+    'Most recently, I built a Freja OrgID authentication integration in Kotlin and React at Sigma Technology Embedded Network (also co-authoring a peer-reviewed paper in Computers & Security), and developed TryggaCampus with Lotusmodellen — a mobile app focused on student health and addiction support.',
     "I'm currently looking for opportunities where I can grow as a software developer — especially in teams working on practical web/mobile products, system integration, embedded or IoT workflows, or digital health and public-sector tools.",
   ],
 };
@@ -103,6 +102,20 @@ export const educationData = [
   },
 ];
 
+export const publicationsData = [
+  {
+    title:
+      'A provider-agnostic security framework for PKI-based electronic identity systems: A Swedish case study',
+    authorsBefore: 'Qinghua Wang, ',
+    authorHighlight: 'Omar Zarifa',
+    authorsAfter: ', and Nedim Kanat',
+    year: '2026',
+    venue: 'Computers & Security, Vol. 168, 104936',
+    doi: '10.1016/j.cose.2026.104936',
+    url: 'https://doi.org/10.1016/j.cose.2026.104936',
+  },
+];
+
 export const languagesData = [
   { name: 'Swedish', level: 'Professional' },
   { name: 'English', level: 'Professional' },
@@ -116,30 +129,31 @@ export const skillCategories = [
     title: 'Programming Languages',
     icon: 'Code2',
     description: 'Core languages used across coursework, client work, and personal projects.',
-    items: ['Kotlin', 'Java', 'Python', 'TypeScript', 'JavaScript', 'C#'],
+    items: ['Kotlin', 'Java', 'Python', 'TypeScript', 'JavaScript', 'C#', 'Dart'],
   },
   {
     id: 'frontend-mobile',
     title: 'Frontend & Mobile',
     icon: 'Smartphone',
-    description: 'Responsive web interfaces and native Android experiences.',
-    items: ['React', 'Jetpack Compose', 'HTML & CSS', 'Tailwind CSS', 'JavaFX', 'Figma'],
+    description: 'Responsive web interfaces and cross-platform or native mobile experiences.',
+    items: ['React', 'Flutter', 'Jetpack Compose', 'HTML & CSS', 'Tailwind CSS', 'Figma'],
   },
   {
     id: 'backend-data',
     title: 'Backend & Databases',
     icon: 'Database',
-    description: 'API design, authentication flows, and relational or document storage.',
-    items: ['Node.js', 'Spring Boot', '.NET', 'REST APIs', 'MySQL', 'MongoDB', 'Firebase'],
+    description: 'API design, authentication flows, and relational, local, or document storage.',
+    items: ['Node.js', 'Spring Boot', '.NET', 'REST APIs', 'MySQL', 'SQLite', 'MongoDB', 'Firebase'],
   },
   {
     id: 'systems-welfare',
     title: 'Systems, DevOps & Welfare Tech',
     icon: 'Server',
-    description: 'Linux environments, delivery workflows, and municipal care platforms.',
+    description: 'Linux environments, CI/CD delivery workflows, and municipal care platforms.',
     items: [
       'Linux',
       'Docker',
+      'CI/CD',
       'Git & GitHub',
       'Agile (Scrum)',
       'JIRA',
@@ -150,9 +164,24 @@ export const skillCategories = [
   },
 ];
 
-export const projectCategories = ['All', 'Full-Stack & IoT', 'Mobile', 'Data & Desktop'];
+export const projectCategories = ['All', 'Full-Stack & IoT', 'Mobile', 'Data & ML'];
 
 export const projectsData = [
+  {
+    id: 'lifehub',
+    title: 'LifeHub',
+    subtitle: 'Voice-First Personal Memory & Organizer',
+    period: '2025 – 2026',
+    category: 'Mobile',
+    featured: true,
+    image: '/projects/lifehub.jpg',
+    imageAlt: 'Real screenshots from the LifeHub mobile app: voice capture, review, categories, and biometric vault',
+    description:
+      'Local-first Android organizer supporting Arabic, English, and Swedish voice capture with a review step before saving, document/photo attachments, exact reminders, and a biometric-protected private vault backed by SQLite.',
+    tech: ['Flutter', 'Dart', 'Kotlin', 'SQLite', 'Cloudflare Workers'],
+    githubUrl: 'https://github.com/OmarZarifa/life-hub',
+    liveUrl: '', // Add a live demo URL here when available
+  },
   {
     id: 'homesync',
     title: 'HomeSync',
@@ -166,7 +195,7 @@ export const projectsData = [
       'Web and mobile features backed by authenticated APIs for real-time home device monitoring. Built, containerized, and tested in a Linux environment using Docker and MySQL.',
     tech: ['React', 'TypeScript', 'Python', 'Docker', 'MySQL', 'Linux'],
     githubUrl: 'https://github.com/OmarZarifa/smart-home-web',
-    liveUrl: '', // Add a live demo URL here when available
+    liveUrl: '',
   },
   {
     id: 'tryggacampus',
@@ -188,8 +217,8 @@ export const projectsData = [
     title: 'Cloud Latency Prediction',
     subtitle: 'Machine Learning Performance Analysis',
     period: 'Sep 2024 – Nov 2024',
-    category: 'Data & Desktop',
-    featured: true,
+    category: 'Data & ML',
+    featured: false,
     image: '/projects/cloud-latency.jpg',
     imageAlt: 'Data visualization charts from the Cloud Latency Prediction project',
     description:
@@ -213,24 +242,9 @@ export const projectsData = [
     githubUrl: 'https://github.com/OmarZarifa/homelens',
     liveUrl: '',
   },
-  {
-    id: 'sleep-tracker',
-    title: 'Sleep-Tracker',
-    subtitle: 'JavaFX Desktop Application',
-    period: 'Mar 2023 – May 2023',
-    category: 'Data & Desktop',
-    featured: false,
-    image: '/projects/sleep-tracker.jpg',
-    imageAlt: 'Analytics interface preview for the Sleep-Tracker desktop application',
-    description:
-      'Built in a five-person Agile team to log and visualize sleep patterns over time, with MySQL persistence, custom CSS styling, JIRA tracking, and unit testing.',
-    tech: ['Java', 'JavaFX', 'MySQL', 'CSS', 'Unit Testing'],
-    githubUrl: 'https://github.com/OmarZarifa/Sleep-Tracker',
-    liveUrl: '',
-  },
 ];
 
-// Customize freely — descriptions marked below are easy starting points.
+// Customize freely anytime.
 export const hobbiesData = [
   {
     id: 'homelab',
@@ -265,10 +279,16 @@ export const hobbiesData = [
 export const contactData = {
   index: '05',
   title: 'Contact',
-  subtitle: 'Open to conversations about software development, Android/web projects, or welfare tech.',
+  subtitle: 'Send me a message directly — no need to copy an email address.',
   description:
-    'The fastest way to reach me is by email. Feel free to send a note about a role, a project idea, or just to connect on LinkedIn or GitHub.',
-  email: 'omarzarifa@gmail.com',
+    'Whether it is about a software engineering role, a mobile or web project, or welfare technology, drop a note below and it will go straight to my inbox.',
+  /**
+   * Free static form endpoint via FormSubmit (no backend needed).
+   * After submitting the first test message, check your email and click "Activate Form".
+   * FormSubmit will also send you a random token string — you can replace your email in
+   * this URL with that token later so the email is not even in the source code.
+   */
+  formEndpoint: 'https://formsubmit.co/ajax/omarzarifa@gmail.com',
   links: [
     {
       label: 'GitHub',

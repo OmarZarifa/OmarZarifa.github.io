@@ -21,8 +21,14 @@ export function Hobbies() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {hobbiesData.map((hobby) => (
-            <HobbyCard key={hobby.id} hobby={hobby} />
+          {hobbiesData.map((hobby, idx) => (
+            <div
+              key={hobby.id}
+              className="stagger-item h-full"
+              style={{ '--stagger-index': idx }}
+            >
+              <HobbyCard hobby={hobby} />
+            </div>
           ))}
         </div>
       </div>

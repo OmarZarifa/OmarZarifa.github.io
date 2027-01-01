@@ -46,7 +46,7 @@ export function Projects() {
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={active}
-                  className="px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-150 cursor-pointer"
                   style={{
                     backgroundColor: active ? 'var(--accent)' : 'var(--surface)',
                     color: active ? 'var(--accent-text)' : 'var(--text-secondary)',
@@ -62,17 +62,31 @@ export function Projects() {
 
         {showLeadLayout ? (
           <div className="space-y-6">
-            <ProjectCard project={leadProject} featuredLayout />
+            <div className="stagger-item" style={{ '--stagger-index': 0 }}>
+              <ProjectCard project={leadProject} featuredLayout />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {restProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+              {restProjects.map((project, idx) => (
+                <div
+                  key={project.id}
+                  className="stagger-item h-full"
+                  style={{ '--stagger-index': idx + 1 }}
+                >
+                  <ProjectCard project={project} />
+                </div>
               ))}
             </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filtered.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+            {filtered.map((project, idx) => (
+              <div
+                key={project.id}
+                className="stagger-item h-full"
+                style={{ '--stagger-index': idx }}
+              >
+                <ProjectCard project={project} />
+              </div>
             ))}
           </div>
         )}
