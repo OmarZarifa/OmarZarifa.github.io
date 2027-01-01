@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omar Zarifa — Software Developer &amp; Welfare Tech Specialist</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Omar Zarifa — Software Developer based in Lund, Sweden. Building web, mobile, and IoT applications alongside eight years of experience in healthcare IT and welfare technology."
+    />
+    <meta name="author" content="Omar Zarifa" />
+    <meta name="theme-color" content="#0E1113" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Omar Zarifa — Software Developer &amp; Welfare Tech Specialist" />
+    <meta
+      property="og:description"
+      content="Full-stack, mobile, and welfare technology portfolio of Omar Zarifa in Lund, Sweden."
+    />
+    <meta property="og:url" content="https://omarzarifa.github.io/" />
+    <meta property="og:image" content="https://omarzarifa.github.io/projects/homesync.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Omar Zarifa — Software Developer &amp; Welfare Tech Specialist" />
+    <meta
+      name="twitter:description"
+      content="Full-stack, mobile, and welfare technology portfolio of Omar Zarifa in Lund, Sweden."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://omarzarifa.github.io/" />
+
+    <!-- Fonts: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (labels & metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme before first paint to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('oz-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#F7F6F3' : '#0E1113');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
